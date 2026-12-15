@@ -88,11 +88,8 @@ Notas do Rafa (10/11/2026): quem clonar não precisa de distinção entre "quart
 | Instante do estorno | Herda o `ocorreu_em` do original (corrige o passado) ou usa o instante em que foi feito | Fatia 2 |
 | Proporção de estornos e registros tardios | Quanto o gerador produz de cada um, e com que atraso | Fatia 3 |
 | Gerador pelo domínio × direto no banco | Pelo domínio respeita as regras, mas demora para 10 milhões; direto é rápido, mas pode gerar o que o domínio recusaria | Fatia 3 |
-| Como medir | `pgbench` com scripts × harness em Java; como separar cache frio e quente | Fatia 4a |
-| Métrica do ranking da Q7 | Pontos por membro, pontos por atividade ou atividades por membro. A consulta pode calcular as três | Fatia 4b |
-| Chave e granularidade da partição | Por mês sobre o instante do evento, o efeito na chave primária e o redesenho do índice único do estorno | Fatia 6 (opcional) |
-| Estratégia de snapshot | Por quantidade de eventos ou por período, respeitando a armadilha da ordem de confirmação (ADR-009) | Fatia 8a |
-| Conversão de eventos antigos | Como a leitura converte v1 em v2 | Fatia 8b |
+| Como medir | `pgbench` com scripts × harness em Java; como separar cache frio e quente | Fatia 4 |
+| Métrica do ranking da Q7 | Pontos por membro, pontos por atividade ou atividades por membro. A consulta pode calcular as três | Fatia 4 |
 
 ## Fora do escopo (ideias registradas)
 - **Tarefas configuráveis** (Rafa, 10/11/2026): periodicidade escolhida pelo usuário (diária, semanal), horário fixo ou não, responsável opcional, e redirecionamento ao concluir com motivo e possível penalidade. Seria a recorrência e a escala do ADR-003. O motivo da penalidade já cabe no `payload` do evento.

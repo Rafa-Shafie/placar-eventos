@@ -1,13 +1,13 @@
 # Placar Eventos
 
-Gerenciador de tarefas domésticas gamificado em que cada tarefa concluída vale pontos. O domínio é simples de propósito: ele é o pretexto para estudar duas coisas, com medição:
+Placar de tarefas domésticas em que cada tarefa concluída vale pontos. O domínio é simples de propósito: ele é o pretexto para estudar duas coisas, com medição:
 
-- **Postgres com volume:** consultas analíticas (window functions, CTEs, `date_trunc` e fuso horário), `EXPLAIN ANALYZE`, índices, particionamento por mês, views materializadas e rollups.
-- **Event sourcing com projeções:** os pontos são eventos imutáveis; placar e sequências são projeções reconstruídas por replay, com snapshots e versionamento de eventos.
+- **Postgres com volume:** consultas analíticas (window functions, CTEs, `date_trunc` e fuso horário), `EXPLAIN ANALYZE` e índices.
+- **Event sourcing com projeções:** os pontos são eventos imutáveis; placar e sequências são projeções reconstruídas por replay, com correção por estorno.
 
-As duas se ligam: o replay de milhões de eventos é lento, e é isso que justifica as otimizações. O projeto gera dados sintéticos (2 anos, de 100 mil a 10 milhões de eventos) e prova, com medição antes e depois, que as consultas ficaram mais rápidas.
+As duas se ligam: o replay de milhões de eventos é lento, e é isso que justifica as otimizações. O projeto gera dados sintéticos (2 anos, com 100 mil e 1 milhão de eventos) e prova, com medição antes e depois, que as consultas ficaram mais rápidas.
 
-**Por que event sourcing num domínio tão simples?** Não é o domínio que o exige: uma tabela append-only com `SUM` resolveria o placar. A Liga é um exercício de aprendizado, e o event sourcing é **medido contra essa alternativa**. O mesmo placar é calculado por SQL direto, projeção incremental, replay completo, rollup e replay a partir de snapshot, nos três volumes, e o relatório final responde quando cada forma compensa. O [ADR-012](docs/adr/ADR-012-justificativa-do-event-sourcing.md) registra também quando eu não usaria event sourcing.
+**Por que event sourcing num domínio tão simples?** Não é o domínio que o exige: uma tabela append-only com `SUM` resolveria o placar. O projeto é um exercício de aprendizado, e o event sourcing é **medido contra essa alternativa**. O mesmo placar é calculado por SQL direto, projeção incremental e replay completo, nos dois volumes, e o relatório final responde quando cada forma compensa. O [ADR-012](docs/adr/ADR-012-justificativa-do-event-sourcing.md) registra também quando eu não usaria event sourcing.
 
 Não há usuários, login nem hospedagem. O sistema comporta várias famílias, mas a família é só uma forma de organizar os dados, sem isolamento de segurança. Para conhecer, basta clonar e rodar localmente.
 
@@ -32,9 +32,9 @@ As decisões relevantes são registradas como ADRs (Architecture Decision Record
 
 | ADR | Decisão | Status |
 |---|---|---|
-| [ADR-012](docs/adr/ADR-012-justificativa-do-event-sourcing.md) | Event sourcing justificado por medição, estorno e nova ordem das fatias | Alterado pelo ADR-013 |
 | [ADR-013](docs/adr/ADR-013-escopo-enxuto-e-novo-nome.md) | Escopo enxuto em 5 fatias e novo nome (placar-eventos) | Aceito |
-| [ADR-007](docs/adr/ADR-007-redefinicao-do-escopo.md) | Redefinição do escopo: Postgres em volume e event sourcing | Aceito, alterado pelo ADR-012 |
+| [ADR-012](docs/adr/ADR-012-justificativa-do-event-sourcing.md) | Event sourcing justificado por medição, estorno e nova ordem das fatias | Aceito, alterado pelo ADR-013 |
+| [ADR-007](docs/adr/ADR-007-redefinicao-do-escopo.md) | Redefinição do escopo: Postgres em volume e event sourcing | Aceito, alterado pelos ADRs 012 e 013 |
 | [ADR-008](docs/adr/ADR-008-modelo-de-eventos.md) | Eventos imutáveis como fonte da verdade | Aceito, complementado pelo ADR-012 |
 | [ADR-009](docs/adr/ADR-009-identidade-ordem-e-tempo.md) | IDs, ordem do replay e tratamento de fuso | Aceito |
 | [ADR-010](docs/adr/ADR-010-seed-de-exemplo-e-reset.md) | Família de exemplo, geração de volume e reset | Aceito |
@@ -58,8 +58,8 @@ O Maven não precisa ser instalado: o projeto usa o Maven Wrapper (`mvnw`).
 
 1. **Clone o repositório**
    ```bash
-   git clone https://github.com/Rafa-Shafie/familia-liga-gamificada.git
-   cd familia-liga-gamificada
+   git clone https://github.com/Rafa-Shafie/placar-eventos.git
+   cd placar-eventos
    ```
 
 2. **Crie o arquivo de variáveis de ambiente** a partir do modelo e preencha os valores:
@@ -124,7 +124,7 @@ O projeto avança em **fatias verticais**: cada fatia é uma funcionalidade pequ
 - [ ] **Fatia 4 — Medição:** harness, `EXPLAIN ANALYZE`, window functions, placar numa data passada e tempo de replay
 - [ ] **Fatia 5 — Índices e relatório final:** antes e depois, por consulta, e a comparação SQL direto × projeção × replay
 
-O escopo foi enxugado de vez no [ADR-013](docs/adr/ADR-013-escopo-enxuto-e-novo-nome.md) (15/12/2026). O projeto passa a se chamar `placar-eventos`.
+O escopo foi enxugado de vez no [ADR-013](docs/adr/ADR-013-escopo-enxuto-e-novo-nome.md) (15/12/2026). O projeto, antes chamado Liga Familiar Gamificada, passou a se chamar `placar-eventos`.
 
 Os relatórios de medição ficarão em `docs/medicoes/`, a partir da Fatia 4. O relatório final compara as formas de leitura e responde quando o event sourcing compensa.
 
