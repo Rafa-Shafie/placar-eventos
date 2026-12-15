@@ -1,4 +1,4 @@
-# Liga Familiar Gamificada
+# Placar Eventos
 
 Gerenciador de tarefas domésticas gamificado em que cada tarefa concluída vale pontos. O domínio é simples de propósito: ele é o pretexto para estudar duas coisas, com medição:
 
