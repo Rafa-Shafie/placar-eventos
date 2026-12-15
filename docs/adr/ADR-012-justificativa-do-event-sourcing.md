@@ -1,7 +1,7 @@
 # ADR-012: Justificativa do Event Sourcing por Medição, Estorno e Nova Ordem das Fatias
 
 ## Status
-Aceito (10/11/2026). Altera o ADR-007 (prova de B, consultas e ordem das
+Aceito (10/11/2026); formas comparadas e ordem das fatias alteradas pelo ADR-013 (15/12/2026). Altera o ADR-007 (prova de B, consultas e ordem das
 fatias) e complementa o ADR-008 (novo tipo de evento e segunda linha do tempo).
 
 ## Contexto

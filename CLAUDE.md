@@ -9,16 +9,16 @@ Trate este projeto como produto real de engenharia. Seu objetivo é me transform
 ## O projeto
 
 - **Objetivo:** aprender, provando com medição, duas coisas:
-  - **A — Postgres com volume:** consultas analíticas (window functions, CTEs, `date_trunc` e fuso), `EXPLAIN ANALYZE`, índices, particionamento por mês, views materializadas e rollups por `@Scheduled`.
-  - **B — Event sourcing com projeções:** pontos como eventos imutáveis; placar e sequências como projeções reconstruíveis por replay, com snapshots e versionamento de eventos.
+  - **A — Postgres com volume:** consultas analíticas (window functions, CTEs, `date_trunc` e fuso), `EXPLAIN ANALYZE` e índices (ADR-013).
+  - **B — Event sourcing com projeções:** pontos como eventos imutáveis; placar e sequências como projeções reconstruíveis por replay, com estorno (ADR-013).
 - **A ligação entre os dois:** o replay de milhões de eventos é lento, e isso justifica as otimizações de A.
-- **Por que event sourcing num domínio que não o exige (ADR-012):** a Liga é um exercício de aprendizado. O event sourcing não é justificado pelo domínio, e sim medido: o placar e as sequências são calculados por SQL direto, projeção incremental, replay completo, rollup e replay a partir de snapshot, e o relatório responde quando cada forma compensa.
+- **Por que event sourcing num domínio que não o exige (ADR-012):** a Liga é um exercício de aprendizado. O event sourcing não é justificado pelo domínio, e sim medido: o placar e as sequências são calculados por SQL direto, projeção incremental e replay completo (ADR-013), e o relatório responde quando cada forma compensa.
 - **Ninguém vai usar.** Sem login, sem hospedagem, sem deploy, sem tela elaborada. O sistema comporta várias famílias, mas a família é só organização dos dados, sem isolamento de segurança.
-- **Dados sintéticos:** 2 anos de eventos, várias famílias de tamanhos e nomes variados, em volumes de 100 mil, 1 milhão e 10 milhões, com semente fixa.
+- **Dados sintéticos:** 2 anos de eventos, várias famílias de tamanhos e nomes variados, em volumes de 100 mil e 1 milhão (10 milhões só se o notebook aguentar), com semente fixa.
 - **Família de exemplo:** PAPAI, MAMAE, FILHA e FILHO, com tarefas prontas. Quem clonar o repositório pode alterá-la e criar outras sem afetar ninguém, porque cada clone tem o próprio banco.
 - **Escopo congelado no ADR-007.** Esta é a quarta redefinição do projeto; mudar o escopo exige um novo ADR.
 - **Critério de pronto:** teste automatizado passando no CI e, a partir da Fatia 4a, relatório de medição versionado.
-- **Liga concluída:** todas as fatias, exceto a 6 (particionamento) e a detecção de trapaça, que são opcionais ao final (ADR-012).
+- **Projeto concluído (ADR-013):** as 5 fatias (1 eventos e placar, 2 estorno e replay, 3 gerador, 4 medição, 5 índices e relatório SQL direto × projeção × replay). Particionamento, rollups, view materializada, snapshots, versionamento de eventos, cadastro CRUD e detecção de trapaça saíram de vez; não os proponha de volta sem um novo ADR.
 
 ## Princípio central: fatia vertical
 
